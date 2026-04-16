@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "policy-enforcement-agent"
+version = "0.1.0"
+description = "Autonomous expense policy enforcement agent with LLM + rule-based decision pipeline"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]>=0.15.0",
+    "pydantic>=2.0",
+    "anthropic>=0.74.0",
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-mock>=3.12",
+]
+
+[project.scripts]
+policy-enforcement-agent = "policy_enforcement_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
